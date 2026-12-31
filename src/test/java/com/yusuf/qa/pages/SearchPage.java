@@ -9,10 +9,8 @@ import java.util.Set;
 import java.util.ArrayList;
 import java.util.List;
 import java.net.URI;
-import java.net.URLDecoder;
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
 import com.yusuf.qa.pricing.TurkishPrice;
+import com.yusuf.qa.search.SearchQuery;
 
 public class SearchPage {
     private final WebDriver driver;
@@ -89,19 +87,33 @@ public class SearchPage {
     public boolean resultsPageDisplayed() {
         return wait.until(d -> {
             assertAccessible();
-            return URI.create(d.getCurrentUrl()).getPath().equals(
-                    home.contains("trendyol") ? "/sr" : "/ara");
+            URI actual = URI.create(d.getCurrentUrl());
+            URI expectedHome = URI.create(home);
+            return expectedHome.getHost().equalsIgnoreCase(actual.getHost())
+                    && (home.contains("trendyol") ? "/sr" : "/ara").equals(actual.getPath());
         });
     }
 
     public boolean queryMatches(String expected) {
         return wait.until(d -> {
-            String query = URI.create(d.getCurrentUrl()).getRawQuery();
-            if (query == null) return false;
-            return Arrays.stream(query.split("&"))
-                    .map(part -> part.split("=", 2))
-                    .anyMatch(pair -> pair.length == 2 && pair[0].equals("q")
-                            && URLDecoder.decode(pair[1], StandardCharsets.UTF_8).equals(expected));
+            assertAccessible();
+            return SearchQuery.matchesUrl(d.getCurrentUrl(), expected);
+        });
+    }
+
+    public boolean queryTextDisplayed(String expected) {
+        searchField();
+        return wait.until(d -> {
+            assertAccessible();
+            try {
+                boolean exactInput = d.findElements(searchInput).stream().anyMatch(field ->
+                        field.isDisplayed() && expected.equals(field.getDomProperty("value")));
+                boolean headingMatches = d.findElements(By.xpath("//h1")).stream().anyMatch(heading ->
+                        heading.isDisplayed() && SearchQuery.headingContains(heading.getText(), expected));
+                return exactInput && headingMatches;
+            } catch (StaleElementReferenceException ignored) {
+                return false;
+            }
         });
     }
 
@@ -210,12 +222,11 @@ public class SearchPage {
     }
 
     public boolean resultsVisible(String query) {
-        String expected = query.toLowerCase(Locale.forLanguageTag("tr"));
         return wait.until(d -> {
             assertAccessible();
             try {
                 boolean queryShown = d.findElements(By.xpath("//h1")).stream().anyMatch(e ->
-                    e.isDisplayed() && e.getText().toLowerCase(Locale.forLanguageTag("tr")).contains(expected));
+                    e.isDisplayed() && SearchQuery.headingContains(e.getText(), query));
                 return queryShown && d.findElements(productCards).stream().anyMatch(e -> e.isDisplayed() && !e.getText().isBlank());
             } catch (StaleElementReferenceException ignored) { return false; }
         });

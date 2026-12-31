@@ -60,7 +60,7 @@ Feature: E-commerce test automation
       And I verify product cards are visible
       And I verify the visible products satisfy the configured relevance criteria
 
-    @planned @guest @TC-006 @search
+    @guest @TC-006 @search
     Scenario: I search by pressing Enter
       Given I have opened the home page
       When I click the search field
@@ -68,6 +68,7 @@ Feature: E-commerce test automation
       And I press Enter
       Then I verify search results for "klavye" are displayed
       And I verify product cards are visible
+      And I verify no application error occurs
 
     @planned @guest @TC-007 @search @conditional
     Scenario: I search by clicking the search button
@@ -90,7 +91,7 @@ Feature: E-commerce test automation
       And I verify no product cards for the query are listed
       And I verify no application error occurs
 
-    @planned @guest @TC-009 @search @turkish
+    @guest @TC-009 @search @turkish
     Scenario Outline: I search with Turkish characters
       Given I have opened the home page
       When I click the search field

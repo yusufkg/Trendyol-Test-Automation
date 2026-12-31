@@ -1,8 +1,8 @@
 # Senaryo uygulama durumu
 
-2 Kasım 2026 kaynak denetimi. Durum, ilgili feature dosyasındaki @planned etiketine göre belirlenmiştir; canlı testin her koşuda geçtiği anlamına gelmez. Her TC kimliği bir tasarımdır; Scenario Outline veri satırları ayrı TC sayılmaz.
+31 Aralık 2026 kaynak denetimi. Durum, ilgili feature dosyasındaki @planned etiketine göre belirlenmiştir; canlı testin her koşuda geçtiği anlamına gelmez. Her TC kimliği bir tasarımdır; Scenario Outline veri satırları ayrı TC sayılmaz.
 
-Selenium: 7 uygulanmış / 41 planlı. Karate: 4 uygulanmış / 44 planlı. Aynı TC iki framework içinde bulunabilir; sayılar toplanarak 11 farklı senaryo denmez.
+Selenium: 9 uygulanmış / 39 planlı (TC-009 üç örnek satırıyla toplam 11 Cucumber çalıştırması). Karate: 4 uygulanmış / 44 planlı. Aynı TC iki framework içinde bulunabilir; sayılar toplanarak farklı senaryo sayısı elde edilmez.
 
 | Kimlik | Senaryo | Selenium/Cucumber | Karate |
 |---|---|---|---|
@@ -11,10 +11,10 @@ Selenium: 7 uygulanmış / 41 planlı. Karate: 4 uygulanmış / 44 planlı. Ayn�
 | TC-003 | I open the category menu | Uygulandı | Uygulandı |
 | TC-004 | I use browser Back and Forward | Planlı | Planlı |
 | TC-005 | I search with a valid keyword | Uygulandı | Uygulandı |
-| TC-006 | I search by pressing Enter | Planlı | Planlı |
+| TC-006 | I search by pressing Enter | Uygulandı | Planlı |
 | TC-007 | I search by clicking the search button | Planlı | Planlı |
 | TC-008 | I search for a term with no results | Uygulandı | Planlı |
-| TC-009 | I search with Turkish characters | Planlı | Planlı |
+| TC-009 | I search with Turkish characters | Uygulandı (3 örnek) | Planlı |
 | TC-010 | I replace the search query | Uygulandı | Planlı |
 | TC-011 | I select a main category | Planlı | Planlı |
 | TC-012 | I select a subcategory | Planlı | Planlı |
@@ -56,6 +56,8 @@ Selenium: 7 uygulanmış / 41 planlı. Karate: 4 uygulanmış / 44 planlı. Ayn�
 | TC-048 | I measure page loading times in a controlled environment | Planlı | Planlı |
 
 ## Kanıt kapsamı
+
+TC-006 ve TC-009 için kaynak ve step definition uygulanmıştır. TC-009 çanta, gözlük ve şarj cihazı örneklerinde UTF-8 URL sorgusu, arama alanındaki değer, sonuç başlığı ve ürün durumunu kontrol eder. Bunların canlı Trendyol koşusu ayrıca doğrulanmalıdır.
 
 [PR #4 CI koşusu](https://github.com/yusufkg/Trendyol-Test-Automation/actions/runs/39202080626): birim testleri, Cucumber adım eşleşmesi ve yerel fixture üzerinde headless Karate tarayıcı testi başarılıdır. Canlı Selenium/Karate adımları atlanmıştır; Pages yayını PR koşusunda yapılmamıştır.
 
