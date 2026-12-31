@@ -2,7 +2,7 @@
 
 Java 17, RestAssured 6.1.0 ve TestNG 7.11.0 ile bağımsız Maven projesi.
 
-19 Kasım güncel kapsamı API-001–API-007 olmak üzere 7 senaryo, regresyonda 12 ve smoke paketinde 3 çalıştırmadır. Aşağıdaki tarihli 10 ve 11 çalıştırma kayıtları önceki kapsamı gösterir.
+31 Aralık güncel kaynak kapsamı API-001–API-009 olmak üzere 9 senaryo, regresyonda 18 ve smoke paketinde 3 çalıştırmadır. Aşağıdaki tarihli 10–12 çalıştırma kayıtları önceki kapsamı gösterir.
 
 API-006: DELETE /products/1 için 200 ve silinen ürün gövdesi, sonraki GET için 404, tekrarlanan DELETE için 404 ve diğer kaydın korunması doğrulanır. DELETE yalnızca ürün kaynağında desteklenir; koleksiyonda desteklenmez.
 
@@ -28,11 +28,11 @@ API-004 geçersiz POST uygulandı: DataProvider ile negatif fiyat, sıfır fiyat
 
 API-005 GET /products/999 uygulandı: HTTP 404, JSON içerik türü ve tam NOT_FOUND hata gövdesi doğrulanır. Ardından mevcut ürünün hâlâ okunabildiği kontrol edilir. Smoke/regression grupları uygulandı.
 
-DataProvider verileri: src/test/java/com/yusuf/qa/api/data/InvalidProductData.java. Beş senaryo kimliği korunur: API-004 altı veri satırıyla, diğer dört senaryo birer kez çalışır (toplam 10). Her veri satırından önce yeni sunucu başlatılır.
+DataProvider verileri: src/test/java/com/yusuf/qa/api/data/InvalidProductData.java. İlk beş senaryoda API-004 altı veri satırıyla, diğer dört senaryo birer kez çalışır (toplam 10). Her veri satırından önce yeni sunucu başlatılır.
 
 ## TestNG suite seçimi
 
-Varsayılan testng.xml, regression grubunu çalıştırır: API-001–API-007, toplam 12 çalıştırma. CI komutu değişmeden bu kapsamı kullanır.
+Varsayılan testng.xml, regression grubunu çalıştırır: API-001–API-009, toplam 18 çalıştırma. CI komutu değişmeden bu kapsamı kullanır.
 
 ```powershell
 mvn -B -ntp -f api-tests/pom.xml clean test
@@ -69,3 +69,12 @@ Aynı Maven komutları yerelde doğrulandı: smoke 3/3, regresyon 10/10. Her iki
 19 Kasım: API-007 ürün güncelleme eklendi. PUT /products/1 için 200, aynı kimlikle yeni ad/fiyat, GET ve liste görünümü doğrulanır. Geçersiz fiyat 400, bulunamayan kimlik 404 döndürür; bu isteklerden sonra liste aynı kalır. Sonraki POST kimliğinin 2 olduğu kontrol edilerek güncellemenin kimlik sayacını tüketmediği doğrulanır. Mevcut POST doğrulaması PUT için de kullanılır. Koleksiyona PUT desteklenmez.
 
 Yerel scripts/run-api.ps1 -Smoke koşusu 3/3, varsayılan regresyon 12/12 geçti. Uzak CI sonucu henüz doğrulanmadı.
+
+## API-008 ve API-009 — HTTP sözleşmeleri
+
+| Senaryo | Doğrulama | Regresyon çalıştırması |
+|---|---|---:|
+| API-008 | Koleksiyonda PUT/DELETE/PATCH ve üründe POST/PATCH: 405, JSON hata gövdesi, Allow metot kümesi, liste ve kimlik sayacının korunması | 5 |
+| API-009 | POST 201 ve Location, dönen adresle GET, DELETE sonrası 404, yeni üründe farklı kimlik ve Location, mevcut ürünün korunması | 1 |
+
+`UnsupportedMethodData.java` API-008 için beş veri satırı sağlar. Her satır bağımsız LocalApiServer ile çalışır. API-008 ve API-009 regresyon grubundadır; üç smoke senaryosu değişmez. Bu kontroller yalnızca yerel örnek API'nin sözleşmesini sınar, Trendyol üretim API'sini değil. Test sonucu CI koşusundan doğrulanmalıdır.

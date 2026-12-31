@@ -55,3 +55,6 @@ Bir PR tek bir somut çıktıya odaklanır. Dört haftalık takvim hedeftir; kes
 17 Kasım: API-006 ürün silme akışı eklendi. DELETE 200, silinen kaydın GET/DELETE isteklerinde 404 ve diğer ürünün korunması yerel regresyonda doğrulandı. Güncel API kapsamı 6 senaryo, regresyonda 11 ve smoke paketinde 3 çalıştırmadır.
 
 19 Kasım: API-007 PUT ile ürün güncelleme uygulandı. Geçersiz/bulunamayan güncellemede durumun korunması ve sonraki POST kimliği test edildi. Yerel smoke 3/3 ve regresyon 12/12 geçti. API kapsamı 7 senaryodur.
+
+
+31 Aralık: API-008 desteklenmeyen metotların 405/Allow sözleşmesi, API-009 Location ile ürün erişimi ve silinen kimliğin yeniden kullanılmaması kontrolleri eklendi. API kapsamı 9 senaryo, regresyon 18 çalıştırma (API-004 için 6, API-008 için 5 veri satırı), smoke 3 çalıştırmadır. Yeni kapsamın CI sonucu ayrıca doğrulanmalıdır.
