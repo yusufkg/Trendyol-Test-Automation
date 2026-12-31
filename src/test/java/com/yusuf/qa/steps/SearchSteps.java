@@ -109,6 +109,28 @@ public class SearchSteps {
         assertTrue("Arama başlığı ve ürünler doğrulanamadı", page().resultsVisible(query));
     }
 
+    @Then("I verify search results for {string} are displayed")
+    public void verifyResultsFor(String expected) {
+        assertTrue("Arama sonuç sayfası açılmadı", page().resultsPageDisplayed());
+        assertTrue("URL arama sorgusu eşleşmiyor: " + expected, page().queryMatches(expected));
+        assertTrue("Arama başlığı ve ürünler doğrulanamadı: " + expected, page().resultsVisible(expected));
+    }
+
+    @Then("I verify Turkish characters are displayed correctly")
+    public void verifyTurkishCharacters() {
+        if (query == null || query.isBlank()) {
+            throw new IllegalStateException("Önce Türkçe arama terimi girilmelidir");
+        }
+        assertTrue("Türkçe sorgu arama alanı veya başlıkta korunmadı: " + query,
+                page().queryTextDisplayed(query));
+    }
+
+    @Then("I verify the search result state is displayed")
+    public void verifySearchResultState() {
+        verifyResultsFor(query);
+        verifyNoApplicationError();
+    }
+
     @Then("I verify the search query is {string}")
     public void verifyQuery(String expected) {
         assertTrue("URL arama sorgusu eşleşmiyor: " + expected, page().queryMatches(expected));

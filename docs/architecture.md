@@ -21,7 +21,7 @@ flowchart TD
 
 Ana Maven projesi JUnit 4, Cucumber ve Selenium kullanır. Karate ayrı POM ile JUnit 5 çalıştırır. Bağımlılıklar ve test keşfi birbirinden ayrıdır. api-tests ve playwright-ui da bağımsız Maven projeleridir.
 
-Selenium: e-commerce.feature → EcommerceIT → steps → pages/TestContext → Chrome. XPathSteps doğrudan Gherkin'den XPath alabilir. Hooks, ScenarioCleanup ile başarısızlıkta PNG'yi Cucumber raporuna ekler ve tarayıcı oturumunu kapatır; finally ile ThreadLocal temizlenir. Screenshot/attachment hatası asıl senaryo hatasını değiştirmez.
+Selenium: e-commerce.feature → EcommerceIT → steps → pages/TestContext → Chrome. SearchQuery yardımcısı UTF-8 ile tek q parametresini çözer ve sonuç başlıklarını Türkçe locale ile doğrular; URL ve Unicode davranışı altı bağımsız birim testiyle kapsanır. XPathSteps doğrudan Gherkin'den XPath alabilir. Hooks, ScenarioCleanup ile başarısızlıkta PNG'yi Cucumber raporuna ekler ve tarayıcı oturumunu kapatır; finally ile ThreadLocal temizlenir. Screenshot/attachment hatası asıl senaryo hatasını değiştirmez.
 
 Karate: TestRunner → navigation.feature → common/locators.json + karate-config.js → Chrome. Java Step Definition gerekmez. SetupRunner, Trendyol'a bağlanmadan fixture.html üzerinde input/click/assertion ve screenshot işlemlerini doğrular.
 

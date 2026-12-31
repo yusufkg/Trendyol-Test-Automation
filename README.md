@@ -8,12 +8,12 @@ Java tabanlı QA otomasyon portföyü. Misafir e-ticaret akışları, kontrollü
 
 | Proje | Teknolojiler | Uygulanan kapsam |
 |---|---|---|
-| Kök Maven projesi | Java 17, Selenium 4.27.0, Cucumber 7.20.1, JUnit 4 | 11 birim testi, 7 UI senaryosu |
+| Kök Maven projesi | Java 17, Selenium 4.27.0, Cucumber 7.20.1, JUnit 4 | 17 birim testi, 9 UI senaryosu (11 veri çalıştırması) |
 | karate-ui | Karate 1.5.2, JUnit 5 | 4 Trendyol senaryosu, 1 yerel Chrome smoke testi |
 | api-tests | RestAssured 6.1.0, TestNG 7.11.0 | 7 API senaryosu; smoke 3, regresyon 12 çalıştırma |
 | playwright-ui | Playwright Java 1.64.0, JUnit 4 | 1 yerel Chromium smoke testi, canlı TC-001 uygulaması |
 
-48 senaryoluk katalogda Selenium için 7 uygulanmış / 41 planlı, Karate için 4 uygulanmış / 44 planlı senaryo vardır. @planned etiketli senaryolar varsayılan koşuya alınmaz. Aynı TC kimliği birden fazla framework içinde uygulanabilir.
+48 senaryoluk katalogda Selenium için 9 uygulanmış / 39 planlı, Karate için 4 uygulanmış / 44 planlı senaryo vardır. @planned etiketli senaryolar varsayılan koşuya alınmaz. Aynı TC kimliği birden fazla framework içinde uygulanabilir.
 
 | Senaryo | Selenium | Karate |
 |---|---|---|
@@ -21,7 +21,9 @@ Java tabanlı QA otomasyon portföyü. Misafir e-ticaret akışları, kontrollü
 | TC-002 logoyla ana sayfaya dönüş | Uygulandı | Uygulandı |
 | TC-003 kategori menüsünden Elbise alt kategorisi | Uygulandı | Uygulandı |
 | TC-005 geçerli ürün arama | Uygulandı | Uygulandı |
+| TC-006 Enter ile arama | Uygulandı | Planlı |
 | TC-008 sonuç bulunamayan arama | Uygulandı | Planlı |
+| TC-009 Türkçe karakterli arama (3 veri satırı) | Uygulandı | Planlı |
 | TC-010 arama sorgusunu değiştirme | Uygulandı | Planlı |
 | TC-024 ürün detay doğrulaması | Uygulandı | Planlı |
 
@@ -45,6 +47,7 @@ Canlı Trendyol koşuları:
 
 ```powershell
 mvn test '-Dtest=EcommerceIT' '-Dcucumber.filter.tags=@TC-002'
+mvn test '-Dtest=EcommerceIT' '-Dcucumber.filter.tags=@TC-006 or @TC-009'
 .\scripts\run-karate.ps1 -OpenReport
 .\scripts\run-playwright.ps1 -Live
 ```
@@ -63,7 +66,7 @@ API-004, TestNG DataProvider ile altı geçersiz veri setini kullanır. TestNG X
 
 | Job | Standart kapsam | Artifact |
 |---|---|---|
-| verify | 11 birim testi, 7 Cucumber dry-run, yerel Karate smoke | test-reports |
+| verify | 17 birim testi, 11 Cucumber dry-run çalıştırması, yerel Karate smoke | test-reports |
 | api-tests | Önce API smoke, ardından regresyon | api-test-reports |
 | playwright-tests | Chromium kurulumu ve yerel smoke | playwright-test-reports |
 
@@ -102,6 +105,7 @@ Cucumber dry-run Gherkin–Java eşleşmesini kontrol eder. Yerel HTML tarayıc�
 
 ```text
 src/main/java/com/yusuf/qa/pricing/       Fiyat ayrıştırma
+src/main/java/com/yusuf/qa/search/        UTF-8 sorgu ve Türkçe başlık doğrulaması
 src/test/resources/features/            Selenium Gherkin kataloğu
 src/test/java/com/yusuf/qa/runners/      Cucumber çalıştırıcısı
 src/test/java/com/yusuf/qa/steps/        Gherkin → Java
